@@ -44,4 +44,13 @@ app.MapDelete("/books/{id:int}", async (int id, DeleteBookHandler handler) =>
         await handler.Handle(req);
     }
 );
+app.MapPut("/books/{id:int}", async (int id, UpdateBookRequest req, UpdateBookHandler handler) =>
+{
+    if (id != req.id)
+    {
+        return Results.BadRequest("Ids do not match");
+    }
+
+    return await handler.Handle(req);
+});
 app.Run();
